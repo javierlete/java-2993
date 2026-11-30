@@ -49,7 +49,7 @@ public class JdbcHelper {
 		}
 	}
 
-	public <T> Iterable<T> ejecutarConsulta(String sql, Mapeador<T> mapeador, Object... args) {
+	public <T> Iterable<T> ejecutarConsulta(String sql, MapeadorSelect<T> mapeador, Object... args) {
 		try {
 			PreparedStatement pst = prepararSentencia(sql, args);
 
@@ -69,7 +69,7 @@ public class JdbcHelper {
 		}
 	}
 
-	public <T> Optional<T> ejecutarConsultaUno(String sql, Mapeador<T> mapeador,
+	public <T> Optional<T> ejecutarConsultaUno(String sql, MapeadorSelect<T> mapeador,
 			Object... args) {
 		Iterable<T> objetos = ejecutarConsulta(sql, mapeador, args);
 

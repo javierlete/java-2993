@@ -15,9 +15,10 @@ public class DaoProductoPrueba {
 //		dao.obtenerPorPrecio(new BigDecimal("10"), new BigDecimal("100"));
 
 		try {
-			System.out.println(dao.insertar(new Producto("Botella3", new BigDecimal("3.45"))));
+			System.out.println(dao.insertar(new Producto("Botella4", new BigDecimal("3.45"))));
 		} catch (AccesoDatosException e) {
 			System.out.println("No se ha insertado");
+			e.printStackTrace();
 		}
 
 		System.out.println(dao.modificar(new Producto(7L, "MODIFICADO", BigDecimal.ONE)));

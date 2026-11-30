@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
-import com.ipartek.formacion.bibliotecas.accesodatos.Mapeador;
+import com.ipartek.formacion.bibliotecas.accesodatos.MapeadorSelect;
 import com.ipartek.formacion.oop.accesodatos.DaoCliente;
 import com.ipartek.formacion.oop.pojos.Cliente;
 
@@ -39,7 +39,7 @@ public class DaoClienteMySql implements DaoCliente {
 			""";
 	private static final String SQL_DELETE = "DELETE FROM clientes WHERE id=?";
 
-	static class MapeadorCliente implements Mapeador<Cliente> {
+	static class MapeadorCliente implements MapeadorSelect<Cliente> {
 
 		@Override
 		public Cliente mapear(ResultSet rs) throws SQLException {

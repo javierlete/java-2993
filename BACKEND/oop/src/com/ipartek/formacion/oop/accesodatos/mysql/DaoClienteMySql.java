@@ -1,12 +1,13 @@
-package com.ipartek.formacion.oop.accesodatos;
+package com.ipartek.formacion.oop.accesodatos.mysql;
 
-import static com.ipartek.formacion.oop.accesodatos.Configuracion.*;
+import static com.ipartek.formacion.bibliotecas.accesodatos.Configuracion.*;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
 import com.ipartek.formacion.bibliotecas.accesodatos.Mapeador;
+import com.ipartek.formacion.oop.accesodatos.DaoCliente;
 import com.ipartek.formacion.oop.pojos.Cliente;
 
 public class DaoClienteMySql implements DaoCliente {

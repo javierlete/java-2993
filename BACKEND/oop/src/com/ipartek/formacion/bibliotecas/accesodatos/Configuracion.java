@@ -1,17 +1,14 @@
-package com.ipartek.formacion.oop.accesodatos;
+package com.ipartek.formacion.bibliotecas.accesodatos;
 
 import java.io.IOException;
 import java.util.Properties;
-
-import com.ipartek.formacion.bibliotecas.accesodatos.AccesoDatosException;
-import com.ipartek.formacion.bibliotecas.accesodatos.JdbcHelper;
 
 public class Configuracion {
 	private static final String JDBC_URL;
 	private static final String JDBC_USER;
 	private static final String JDBC_PASS;
 
-	static final JdbcHelper JDBC;
+	public static final JdbcHelper JDBC;
 
 	static {
 		Properties props = new Properties();

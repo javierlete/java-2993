@@ -1,9 +1,10 @@
-package com.ipartek.formacion.oop.accesodatos;
+package com.ipartek.formacion.oop.accesodatos.treemap;
 
 import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.TreeMap;
 
+import com.ipartek.formacion.oop.accesodatos.DaoProducto;
 import com.ipartek.formacion.oop.pojos.Producto;
 
 public class DaoProductoTreeMap implements DaoProducto {

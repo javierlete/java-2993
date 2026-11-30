@@ -16,12 +16,13 @@ public class Fabrica {
 
 	}
 
-	public static Object fabricar(String identificador) {
+	public static <T> T fabricar(String identificador) {
 		try {
 			String nombreClase = props.getProperty(identificador);
 
-			Class<?> clase = Class.forName(nombreClase);
-			Constructor<?> constructor = clase.getDeclaredConstructor();
+			@SuppressWarnings("unchecked")
+			Class<T> clase = (Class<T>) Class.forName(nombreClase);
+			Constructor<T> constructor = clase.getDeclaredConstructor();
 
 			return constructor.newInstance();
 		} catch (ClassNotFoundException | NoSuchMethodException | InstantiationException

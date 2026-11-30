@@ -9,7 +9,7 @@ import com.ipartek.formacion.oop.pojos.Producto;
 
 public class DaoProductoPrueba {
 	public static void main(String[] args) {
-		DaoProducto dao = (DaoProducto) Fabrica.fabricar("dao.producto");
+		DaoProducto dao = Fabrica.fabricar("dao.producto");
 
 //		dao.obtenerPorNombre("Prueba");
 //		dao.obtenerPorPrecio(new BigDecimal("10"), new BigDecimal("100"));

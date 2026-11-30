@@ -6,7 +6,7 @@ import com.ipartek.formacion.oop.accesodatos.DaoCliente;
 import com.ipartek.formacion.oop.pojos.Cliente;
 
 public class DaoClientePrueba {
-	private static final DaoCliente DAO = (DaoCliente) Fabrica.fabricar("dao.cliente");
+	private static final DaoCliente DAO = Fabrica.fabricar("dao.cliente");
 
 	public static void main(String[] args) {
 

@@ -3,9 +3,12 @@ package com.ipartek.formacion.bibliotecas.fabrica;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Properties;
 
 public class Fabrica {
+	private static final Map<String, Object> objetos = new HashMap<>();
 	private static final Properties props = new Properties();
 	static {
 		try {
@@ -16,15 +19,23 @@ public class Fabrica {
 
 	}
 
+	@SuppressWarnings("unchecked")
 	public static <T> T fabricar(String identificador) {
 		try {
+			if (objetos.containsKey(identificador)) {
+				return (T) objetos.get(identificador);
+			}
+
 			String nombreClase = props.getProperty(identificador);
 
-			@SuppressWarnings("unchecked")
 			Class<T> clase = (Class<T>) Class.forName(nombreClase);
 			Constructor<T> constructor = clase.getDeclaredConstructor();
 
-			return constructor.newInstance();
+			T objeto = constructor.newInstance();
+
+			objetos.put(identificador, objeto);
+
+			return objeto;
 		} catch (ClassNotFoundException | NoSuchMethodException | InstantiationException
 				| IllegalAccessException | IllegalArgumentException
 				| InvocationTargetException e) {

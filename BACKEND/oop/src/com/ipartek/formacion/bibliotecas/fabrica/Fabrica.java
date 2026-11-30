@@ -1,14 +1,33 @@
 package com.ipartek.formacion.bibliotecas.fabrica;
 
-import com.ipartek.formacion.oop.accesodatos.DaoClienteMySql;
-import com.ipartek.formacion.oop.accesodatos.DaoProductoMySql;
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Properties;
 
 public class Fabrica {
+	private static final Properties props = new Properties();
+	static {
+		try {
+			props.load(Fabrica.class.getClassLoader().getResourceAsStream("oop.properties"));
+		} catch (IOException e) {
+			throw new FabricaException("Error al leer el fichero de configuración", e);
+		}
+
+	}
+
 	public static Object fabricar(String identificador) {
-		switch(identificador) {
-		case "dao.cliente": return new DaoClienteMySql();
-		case "dao.producto": return new DaoProductoMySql();
-		default: throw new IllegalArgumentException("Clave no reconocida");
+		try {
+			String nombreClase = props.getProperty(identificador);
+
+			Class<?> clase = Class.forName(nombreClase);
+			Constructor<?> constructor = clase.getDeclaredConstructor();
+
+			return constructor.newInstance();
+		} catch (ClassNotFoundException | NoSuchMethodException | InstantiationException
+				| IllegalAccessException | IllegalArgumentException
+				| InvocationTargetException e) {
+			throw new FabricaException("No se ha podido crear el objeto " + identificador, e);
 		}
 	}
 }

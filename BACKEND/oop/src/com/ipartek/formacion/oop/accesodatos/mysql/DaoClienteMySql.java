@@ -11,6 +11,19 @@ import com.ipartek.formacion.oop.accesodatos.DaoCliente;
 import com.ipartek.formacion.oop.pojos.Cliente;
 
 public class DaoClienteMySql implements DaoCliente {
+//	SINGLETON
+//	private DaoClienteMySql() {
+//	}
+//
+//	private static final DaoClienteMySql DAO = new DaoClienteMySql();
+//
+//	public static DaoClienteMySql getInstancia() {
+//		return DAO;
+//	}
+
+//	 USO FUERA DE LA CLASE
+//	 DaoClienteMySql dao = DaoClienteMySql.getInstancia();
+
 	private static final String SQL_SELECT = "SELECT id, nombre, apellidos, nif FROM clientes";
 	private static final String SQL_SELECT_ID = SQL_SELECT + " WHERE id=?";
 	private static final String SQL_INSERT = """

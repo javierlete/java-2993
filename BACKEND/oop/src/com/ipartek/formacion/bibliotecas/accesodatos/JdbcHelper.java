@@ -17,11 +17,17 @@ public class JdbcHelper {
 	private Connection con;
 	private PreparedStatement pst;
 
-	public JdbcHelper(String jdbcUrl, String jdbcUser, String jdbcPass) {
+	public JdbcHelper(String jdbcDriver, String jdbcUrl, String jdbcUser, String jdbcPass) {
 		super();
 		this.jdbcUrl = jdbcUrl;
 		this.jdbcUser = jdbcUser;
 		this.jdbcPass = jdbcPass;
+		
+		try {
+			Class.forName(jdbcDriver);
+		} catch (ClassNotFoundException e) {
+			throw new AccesoDatosException("No se ha podido cargar el driver", e);
+		}
 	}
 
 	public PreparedStatement crearPreparedStatement(String sql) {

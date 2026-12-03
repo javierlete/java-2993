@@ -3,6 +3,7 @@
 	<name>basicosweb</name>
 	<comment></comment>
 	<projects>
+		<project>oop</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

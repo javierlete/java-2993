@@ -1,8 +1,6 @@
 <%@page import="com.ipartek.formacion.oop.pojos.Cliente"%>
 <%@page import="com.ipartek.formacion.oop.accesodatos.DaoCliente"%>
-<%@page import="com.ipartek.formacion.oop.pojos.Producto"%>
 <%@page import="com.ipartek.formacion.bibliotecas.fabrica.Fabrica"%>
-<%@page import="com.ipartek.formacion.oop.accesodatos.DaoProducto"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -36,7 +34,7 @@
 				<td><%=c.getNombre()%></td>
 				<td><%=c.getApellidos()%></td>
 				<td><%=c.getNif()%></td>
-				<td><a href="#">Editar</a> <a
+				<td><a href="clientes/formulario?id=<%=c.getId()%>">Editar</a> <a
 					href="clientes/borrar?id=<%=c.getId()%>">Borrar</a></td>
 			</tr>
 			<%
@@ -47,7 +45,7 @@
 		<tfoot>
 			<tr>
 				<td colspan="4"></td>
-				<td><a href="#">Añadir</a></td>
+				<td><a href="clientes/formulario">Añadir</a></td>
 			</tr>
 		</tfoot>
 	</table>

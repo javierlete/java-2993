@@ -43,7 +43,7 @@ if (op != null) {
 				<th><%=p.getId()%></th>
 				<td><%=p.getNombre()%></td>
 				<td><%=p.getPrecio()%></td>
-				<td><a href="#">Editar</a> <a
+				<td><a href="productos-formulario.jsp?id=<%=p.getId()%>">Editar</a> <a
 					href="productos-listado.jsp?op=borrar&id=<%=p.getId()%>">Borrar</a></td>
 			</tr>
 			<%
@@ -54,7 +54,7 @@ if (op != null) {
 		<tfoot>
 			<tr>
 				<td colspan="3"></td>
-				<td><a href="#">Añadir</a></td>
+				<td><a href="productos-formulario.jsp">Añadir</a></td>
 			</tr>
 		</tfoot>
 	</table>

@@ -36,7 +36,8 @@
 				<td><%=c.getNombre()%></td>
 				<td><%=c.getApellidos()%></td>
 				<td><%=c.getNif()%></td>
-				<td><a href="#">Editar</a> <a href="#">Borrar</a></td>
+				<td><a href="#">Editar</a> <a
+					href="clientes/borrar?id=<%=c.getId()%>">Borrar</a></td>
 			</tr>
 			<%
 			}

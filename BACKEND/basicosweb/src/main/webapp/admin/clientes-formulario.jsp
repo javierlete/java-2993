@@ -13,10 +13,11 @@
 	Cliente c = (Cliente) request.getAttribute("cliente");
 	%>
 
-	<form>
-		<input placeholder="Nombre" value="<%= c != null ? c.getNombre(): ""%>">
-		<input placeholder="Apellidos" value="<%= c != null ? c.getApellidos() : ""%>">
-		<input placeholder="NIF" value="<%= c != null ? c.getNif() : ""%>">
+	<form action="formulario" method="post">
+		<input type="hidden" name="id" value="<%= c != null ? c.getId() : ""%>">
+		<input name="nombre" placeholder="Nombre" value="<%= c != null ? c.getNombre() : ""%>">
+		<input name="apellidos" placeholder="Apellidos" value="<%= c != null ? c.getApellidos() : ""%>">
+		<input name="nif" placeholder="NIF" value="<%= c != null ? c.getNif() : ""%>">
 
 		<button>Guardar</button>
 	</form>

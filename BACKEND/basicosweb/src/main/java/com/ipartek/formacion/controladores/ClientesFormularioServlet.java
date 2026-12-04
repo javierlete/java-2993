@@ -41,4 +41,32 @@ public class ClientesFormularioServlet extends HttpServlet {
 		request.getRequestDispatcher("/admin/clientes-formulario.jsp").forward(request,
 				response);
 	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		// Recoger la información de la petición
+		String sId = request.getParameter("id");
+		String nombre = request.getParameter("nombre");
+		String apellidos = request.getParameter("apellidos");
+		String nif = request.getParameter("nif");
+
+		// Convertir los datos que lo necesiten
+		Long id = sId.isBlank() ? null : Long.parseLong(sId);
+		
+		// Crear modelos basados en esos datos
+		Cliente cliente = new Cliente(id, nombre, apellidos, nif);
+
+		// Ejecutar la lógica de negocio
+		DaoCliente dao = Fabrica.fabricar("dao.cliente");
+
+		if (id == null) {
+			dao.insertar(cliente);
+		} else {
+			dao.modificar(cliente);
+		}
+
+		// Crear modelo para la siguiente vista
+		// Mostrar la siguiente vista
+		response.sendRedirect("../clientes");
+	}
 }

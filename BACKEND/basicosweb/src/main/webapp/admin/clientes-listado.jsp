@@ -1,6 +1,11 @@
+<%@page import="java.time.LocalDate"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c"%>
+<%@ taglib uri="http://sargue.net/jsptags/time" prefix="javatime" %>
+<%
+request.setAttribute("hoy", LocalDate.now());
+%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +13,8 @@
 <title>Administración: Listado clientes</title>
 </head>
 <body>
+
+	<p>Listado a <javatime:format style="F-" value="${hoy}"/> </p>
 
 	<table>
 		<thead>

@@ -33,13 +33,7 @@ if ("POST".equals(request.getMethod())) {
 
 Optional<Producto> p = dao.obtenerPorId(id);
 %>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Formulario de productos</title>
-</head>
-<body>
+<%@ include file="/WEB-INF/includes/cabecera.jsp" %>
 
 	<form action="productos-formulario.jsp" method="post">
 		<input type="hidden" name="id"
@@ -52,5 +46,4 @@ Optional<Producto> p = dao.obtenerPorId(id);
 		<button>Guardar</button>
 	</form>
 
-</body>
-</html>
+<%@ include file="/WEB-INF/includes/pie.jsp" %>

@@ -3,9 +3,6 @@
 <%@page import="com.ipartek.formacion.oop.accesodatos.DaoProducto"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib uri="jakarta.tags.core" prefix="c"%>
-<%@ taglib uri="jakarta.tags.fmt" prefix="fmt"%>
-<fmt:setLocale value="es_ES"/>
 <%
 DaoProducto dao = Fabrica.fabricar("dao.producto");
 
@@ -22,13 +19,7 @@ if (op != null) {
 
 request.setAttribute("productos", dao.obtenerTodos());
 %>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Administración: Listado productos</title>
-</head>
-<body>
+<%@ include file="/WEB-INF/includes/cabecera.jsp" %>
 
 	<table>
 		<thead>
@@ -60,5 +51,4 @@ request.setAttribute("productos", dao.obtenerTodos());
 		</tfoot>
 	</table>
 
-</body>
-</html>
+<%@ include file="/WEB-INF/includes/pie.jsp" %>

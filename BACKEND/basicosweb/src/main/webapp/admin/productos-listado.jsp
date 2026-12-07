@@ -37,8 +37,8 @@ request.setAttribute("productos", dao.obtenerTodos());
 					<th>${p.id}</th>
 					<td>${p.nombre}</td>
 					<td><fmt:formatNumber type="currency" value="${p.precio}"/></td>
-					<td><a href="productos-formulario.jsp?id=${p.id}">Editar</a> <a
-						href="productos-listado.jsp?op=borrar&id=${p.id}">Borrar</a></td>
+					<td><a href="admin/productos-formulario.jsp?id=${p.id}">Editar</a> <a
+						href="admin/productos-listado.jsp?op=borrar&id=${p.id}">Borrar</a></td>
 				</tr>
 			</c:forEach>
 		</tbody>
@@ -46,7 +46,7 @@ request.setAttribute("productos", dao.obtenerTodos());
 		<tfoot>
 			<tr>
 				<td colspan="3"></td>
-				<td><a href="productos-formulario.jsp">Añadir</a></td>
+				<td><a href="admin/productos-formulario.jsp">Añadir</a></td>
 			</tr>
 		</tfoot>
 	</table>

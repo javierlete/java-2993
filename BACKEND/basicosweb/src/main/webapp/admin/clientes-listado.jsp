@@ -28,8 +28,8 @@ request.setAttribute("hoy", LocalDate.now());
 				<td>${c.nombre}</td>
 				<td>${c.apellidos}</td>
 				<td>${c.nif}</td>
-				<td><a href="clientes/formulario?id=${c.id}">Editar</a> <a
-					href="clientes/borrar?id=${c.id}">Borrar</a></td>
+				<td><a href="admin/clientes/formulario?id=${c.id}">Editar</a> <a
+					href="admin/clientes/borrar?id=${c.id}">Borrar</a></td>
 			</tr>
 		</c:forEach>
 	</tbody>
@@ -37,7 +37,7 @@ request.setAttribute("hoy", LocalDate.now());
 	<tfoot>
 		<tr>
 			<td colspan="4"></td>
-			<td><a href="clientes/formulario">Añadir</a></td>
+			<td><a href="admin/clientes/formulario">Añadir</a></td>
 		</tr>
 	</tfoot>
 </table>

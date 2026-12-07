@@ -35,7 +35,7 @@ Optional<Producto> p = dao.obtenerPorId(id);
 %>
 <%@ include file="/WEB-INF/includes/cabecera.jsp" %>
 
-	<form action="productos-formulario.jsp" method="post">
+	<form action="admin/productos-formulario.jsp" method="post">
 		<input type="hidden" name="id"
 			value="<%=p.isPresent() ? p.get().getId() : ""%>"> <input
 			name="nombre" placeholder="Nombre"

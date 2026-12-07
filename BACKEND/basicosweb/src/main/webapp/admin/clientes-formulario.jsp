@@ -2,7 +2,7 @@
 	pageEncoding="UTF-8"%>
 <%@ include file="/WEB-INF/includes/cabecera.jsp" %>
 
-	<form action="formulario" method="post">
+	<form action="admin/clientes/formulario" method="post">
 		<input type="hidden" name="id" value="${cliente.id}">
 		<input name="nombre" placeholder="Nombre" value="${cliente.nombre}">
 		<input name="apellidos" placeholder="Apellidos" value="${cliente.apellidos}">

@@ -9,13 +9,13 @@
 <head>
 <meta charset="UTF-8">
 <title>Amazonia</title>
+<base href="${pageContext.request.contextPath}/">
 </head>
 <body>
 
 	<h1>Amazonia</h1>
 
 	<ul>
-		<li>Listado clientes: <a href="<c:url value="/admin/clientes"/>">Clientes</a></li>
-		<li>Listado productos: <a
-			href="<c:url value="/admin/productos-listado.jsp"/>">Productos</a></li>
+		<li>Listado clientes: <a href="admin/clientes">Clientes</a></li>
+		<li>Listado productos: <a href="admin/productos-listado.jsp">Productos</a></li>
 	</ul>

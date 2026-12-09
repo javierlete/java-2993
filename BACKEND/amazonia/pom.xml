@@ -9,6 +9,11 @@
 	<name>Amazonia</name>
 	<description>La tienda virtual en internet (ejemplo de JSP, Servlets, JSTL,
 		EL y MVC)</description>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
 	<build>
 		<plugins>
 			<plugin>

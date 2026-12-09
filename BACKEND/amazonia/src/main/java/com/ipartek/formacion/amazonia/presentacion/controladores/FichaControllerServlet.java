@@ -31,7 +31,7 @@ public class FichaControllerServlet extends HttpServlet {
 		Optional<Producto> producto = dao.obtenerPorId(id);
 		
 		// Crear modelo para la siguiente vista
-		request.setAttribute("producto", producto.get());
+		request.setAttribute("producto", producto.orElse(null));
 		
 		// Mostrar la siguiente vista
 		request.getRequestDispatcher("/WEB-INF/vistas/ficha.jsp").forward(request, response);

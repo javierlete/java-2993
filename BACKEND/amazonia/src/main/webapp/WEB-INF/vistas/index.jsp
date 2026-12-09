@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c"%>
+<%@ taglib uri="jakarta.tags.fmt" prefix="fmt"%>
+<fmt:setLocale value="es_ES" />
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,7 +17,9 @@
 
 	<ul>
 		<c:forEach items="${productos}" var="p">
-			<li>${p.nombre}: ${p.precio}</li>
+			<li>${p.nombre}:<fmt:formatNumber type="currency"
+					value="${p.precio}" />
+			</li>
 		</c:forEach>
 	</ul>
 

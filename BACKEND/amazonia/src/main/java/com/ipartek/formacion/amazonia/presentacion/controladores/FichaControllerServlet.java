@@ -1,0 +1,39 @@
+package com.ipartek.formacion.amazonia.presentacion.controladores;
+
+import java.io.IOException;
+import java.util.Optional;
+
+import com.ipartek.formacion.amazonia.accesodatos.DaoProducto;
+import com.ipartek.formacion.amazonia.modelos.Producto;
+import com.ipartek.formacion.bibliotecas.fabrica.Fabrica;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/ficha")
+public class FichaControllerServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		// Recoger la información de la petición
+		String sId = request.getParameter("id");
+		
+		// Convertir los datos que lo necesiten
+		Long id = Long.parseLong(sId);
+		
+		// Crear modelos basados en esos datos
+		// Ejecutar la lógica de negocio
+		DaoProducto dao = Fabrica.fabricar("dao.producto");
+		Optional<Producto> producto = dao.obtenerPorId(id);
+		
+		// Crear modelo para la siguiente vista
+		request.setAttribute("producto", producto.get());
+		
+		// Mostrar la siguiente vista
+		request.getRequestDispatcher("/WEB-INF/vistas/ficha.jsp").forward(request, response);
+	}
+}

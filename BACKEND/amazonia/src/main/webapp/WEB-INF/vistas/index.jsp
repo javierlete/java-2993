@@ -18,7 +18,7 @@
 	<ul>
 		<c:forEach items="${productos}" var="p">
 			<li>${p.nombre}:<fmt:formatNumber type="currency"
-					value="${p.precio}" />
+					value="${p.precio}" /> <a href="ficha?id=${p.id}">Ver ficha</a>
 			</li>
 		</c:forEach>
 	</ul>

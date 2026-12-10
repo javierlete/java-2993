@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c"%>
 <%@ taglib uri="jakarta.tags.fmt" prefix="fmt"%>
 <fmt:setLocale value="es_ES" />
@@ -12,9 +12,22 @@
 </head>
 <body>
 
-<h1>Amazonia</h1>
+	<h1>Amazonia</h1>
 
-<ul>
-	<li><a href="">Principal</a></li>
-	<li><a href="admin/productos">Administración de productos</a></li>
-</ul>
+	<ul>
+		<li><a href="">Principal</a></li>
+
+		<c:if test="${sessionScope.usuario != null}">
+			<li>${sessionScope.usuario.email}</li>
+			<li><a href="admin/productos">Administración de productos</a></li>
+		</c:if>
+
+		<c:choose>
+			<c:when test="${sessionScope.usuario == null}">
+				<li><a href="login">Iniciar sesión</a></li>
+			</c:when>
+			<c:otherwise>
+				<li><a href="logout">Cerrar sesión</a></li>
+			</c:otherwise>
+		</c:choose>
+	</ul>

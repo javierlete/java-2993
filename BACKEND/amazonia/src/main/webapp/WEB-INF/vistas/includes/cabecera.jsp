@@ -9,6 +9,7 @@
 <meta charset="UTF-8">
 <title>Amazonia</title>
 <base href="${pageContext.request.contextPath}/">
+<link rel="stylesheet" href="css/amazonia.css">
 </head>
 <body>
 

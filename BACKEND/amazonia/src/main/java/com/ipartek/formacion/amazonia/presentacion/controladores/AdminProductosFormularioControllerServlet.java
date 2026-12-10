@@ -1,6 +1,7 @@
 package com.ipartek.formacion.amazonia.presentacion.controladores;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 import com.ipartek.formacion.amazonia.accesodatos.DaoProducto;
 import com.ipartek.formacion.amazonia.modelos.Producto;
@@ -37,5 +38,26 @@ public class AdminProductosFormularioControllerServlet extends HttpServlet {
 		// Mostrar la siguiente vista
 		request.getRequestDispatcher("/WEB-INF/vistas/admin/productos/formulario.jsp")
 				.forward(request, response);
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		// Recoger la información de la petición
+		String nombre = request.getParameter("nombre");
+		String sPrecio = request.getParameter("precio");
+
+		// Convertir los datos que lo necesiten
+		BigDecimal precio = new BigDecimal(sPrecio);
+
+		// Crear modelos basados en esos datos
+		Producto producto = new Producto(null, nombre, precio);
+
+		// Ejecutar la lógica de negocio
+		DaoProducto dao = Fabrica.fabricar("dao.producto");
+		dao.insertar(producto);
+
+		// Crear modelo para la siguiente vista
+		// Mostrar la siguiente vista
+		response.sendRedirect(request.getContextPath() + "/admin/productos");
 	}
 }

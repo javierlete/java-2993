@@ -43,18 +43,25 @@ public class AdminProductosFormularioControllerServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		// Recoger la información de la petición
+		String sId = request.getParameter("id");
 		String nombre = request.getParameter("nombre");
 		String sPrecio = request.getParameter("precio");
 
 		// Convertir los datos que lo necesiten
+		Long id = sId.isBlank() ? null : Long.parseLong(sId);
 		BigDecimal precio = new BigDecimal(sPrecio);
 
 		// Crear modelos basados en esos datos
-		Producto producto = new Producto(null, nombre, precio);
+		Producto producto = new Producto(id, nombre, precio);
 
 		// Ejecutar la lógica de negocio
 		DaoProducto dao = Fabrica.fabricar("dao.producto");
-		dao.insertar(producto);
+
+		if (id == null) {
+			dao.insertar(producto);
+		} else {
+			dao.modificar(producto);
+		}
 
 		// Crear modelo para la siguiente vista
 		// Mostrar la siguiente vista

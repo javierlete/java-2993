@@ -13,6 +13,8 @@
 				<fmt:formatNumber type="currency" value="${producto.precio}" />
 			</dd>
 		</dl>
+		
+		<a href="carrito/agregar?id=${producto.id}">Agregar al carrito</a>
 	</c:if>
 	
 	<c:if test="${producto == null}">

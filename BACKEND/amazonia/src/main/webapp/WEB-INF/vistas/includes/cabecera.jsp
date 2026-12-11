@@ -17,6 +17,7 @@
 
 	<ul>
 		<li><a href="">Principal</a></li>
+		<li><a href="carrito">Carrito</a></li>
 
 		<c:if test="${sessionScope.usuario != null}">
 			<li>${sessionScope.usuario.email}</li>

@@ -5,7 +5,6 @@ import java.util.Optional;
 
 import com.ipartek.formacion.amazonia.accesodatos.DaoProducto;
 import com.ipartek.formacion.amazonia.modelos.Carrito;
-import com.ipartek.formacion.amazonia.modelos.Carrito.Linea;
 import com.ipartek.formacion.amazonia.modelos.Producto;
 import com.ipartek.formacion.bibliotecas.fabrica.Fabrica;
 
@@ -24,27 +23,27 @@ public class AgregarCarritoControllerServlet extends HttpServlet {
 			throws ServletException, IOException {
 		// Recoger la información de la petición
 		HttpSession session = request.getSession();
-		
+
 		Carrito carrito = (Carrito) session.getAttribute("carrito");
-		
+
 		String sId = request.getParameter("id");
-		
+
 		// Convertir los datos que lo necesiten
 		Long id = Long.parseLong(sId);
-		
+
 		// Crear modelos basados en esos datos
 		// Ejecutar la lógica de negocio
 		DaoProducto dao = Fabrica.fabricar("dao.producto");
 		Optional<Producto> producto = dao.obtenerPorId(id);
-		
+
 		// Crear modelo para la siguiente vista
-		if(carrito == null) {
+		if (carrito == null) {
 			carrito = new Carrito();
 			session.setAttribute("carrito", carrito);
 		}
-		
-		carrito.getLineas().add(new Linea(producto.get(), 1));
-		
+
+		carrito.agregarLinea(producto.get(), 1);
+
 		// Mostrar la siguiente vista
 		response.sendRedirect(request.getContextPath() + "/carrito");
 	}

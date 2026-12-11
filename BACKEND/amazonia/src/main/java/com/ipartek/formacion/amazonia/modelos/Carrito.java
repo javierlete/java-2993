@@ -1,17 +1,18 @@
 package com.ipartek.formacion.amazonia.modelos;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 public class Carrito {
 	private static final BigDecimal IVA = new BigDecimal("0.21");
 
-	private Collection<Linea> lineas = new ArrayList<>();
+	private Map<Long, Linea> lineas = new HashMap<>();
 
-	public Collection<Linea> getLineas() {
-		return lineas;
+	public Iterable<Linea> getLineas() {
+		return Collections.unmodifiableCollection(lineas.values());
 	}
 
 	@Override
@@ -37,7 +38,7 @@ public class Carrito {
 	}
 
 	public BigDecimal getImporte() {
-		return lineas.stream().map(Linea::getImporte).reduce(BigDecimal.ZERO, BigDecimal::add);
+		return lineas.values().stream().map(Linea::getImporte).reduce(BigDecimal.ZERO, BigDecimal::add);
 
 //		return lineas.stream().map(l -> l.getImporte()).reduce(BigDecimal.ZERO,
 //				(suma, importe) -> suma.add(importe));
@@ -112,6 +113,15 @@ public class Carrito {
 
 		public BigDecimal getTotal() {
 			return getImporte().add(getIva());
+		}
+	}
+
+	public void agregarLinea(Producto producto, int cantidad) {
+		if (lineas.containsKey(producto.getId())) {
+			Linea linea = lineas.get(producto.getId());
+			linea.setCantidad(linea.getCantidad() + cantidad);
+		} else {
+			lineas.put(producto.getId(), new Linea(producto, cantidad));
 		}
 	}
 }

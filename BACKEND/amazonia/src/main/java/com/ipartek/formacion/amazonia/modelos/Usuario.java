@@ -2,7 +2,9 @@ package com.ipartek.formacion.amazonia.modelos;
 
 import java.util.Objects;
 
-public class Usuario {
+import com.ipartek.formacion.bibliotecas.accesodatos.Identificable;
+
+public class Usuario implements Identificable<Long> {
 	private Long id;
 	private String email;
 	private String password;

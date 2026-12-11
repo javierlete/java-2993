@@ -1,8 +1,11 @@
 package com.ipartek.formacion.amazonia.presentacion.controladores;
 
 import java.io.IOException;
+import java.util.Optional;
 
+import com.ipartek.formacion.amazonia.accesodatos.DaoUsuario;
 import com.ipartek.formacion.amazonia.modelos.Usuario;
+import com.ipartek.formacion.bibliotecas.fabrica.Fabrica;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -34,14 +37,18 @@ public class LoginControllerServlet extends HttpServlet {
 
 		// Convertir los datos que lo necesiten
 		// Crear modelos basados en esos datos
-		Usuario usuario = new Usuario(null, email, password);
+		Usuario usuarioForm = new Usuario(null, email, password);
 
 		// Ejecutar la lógica de negocio
-		if ("javier@email.net".equals(usuario.getEmail())
-				&& "javier".equals(usuario.getPassword())) {
+		DaoUsuario dao = Fabrica.fabricar("dao.usuario");
+
+		Optional<Usuario> usuarioPorEmail = dao.obtenerPorEmail(usuarioForm.getEmail());
+
+		if (usuarioPorEmail.isPresent()
+				&& usuarioPorEmail.get().getPassword().equals(usuarioForm.getPassword())) {
 			// Crear modelo para la siguiente vista
-			request.getSession().setAttribute("usuario", usuario);
-			
+			request.getSession().setAttribute("usuario", usuarioPorEmail.get());
+
 			// Mostrar la siguiente vista
 			response.sendRedirect(request.getContextPath() + "/admin/productos");
 		} else {

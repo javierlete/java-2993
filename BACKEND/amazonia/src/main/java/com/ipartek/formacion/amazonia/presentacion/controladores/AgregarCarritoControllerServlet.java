@@ -1,11 +1,11 @@
 package com.ipartek.formacion.amazonia.presentacion.controladores;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 import com.ipartek.formacion.amazonia.accesodatos.DaoProducto;
+import com.ipartek.formacion.amazonia.modelos.Carrito;
+import com.ipartek.formacion.amazonia.modelos.Carrito.Linea;
 import com.ipartek.formacion.amazonia.modelos.Producto;
 import com.ipartek.formacion.bibliotecas.fabrica.Fabrica;
 
@@ -25,8 +25,7 @@ public class AgregarCarritoControllerServlet extends HttpServlet {
 		// Recoger la información de la petición
 		HttpSession session = request.getSession();
 		
-		@SuppressWarnings("unchecked")
-		List<Producto> carrito = (List<Producto>) session.getAttribute("carrito");
+		Carrito carrito = (Carrito) session.getAttribute("carrito");
 		
 		String sId = request.getParameter("id");
 		
@@ -40,11 +39,11 @@ public class AgregarCarritoControllerServlet extends HttpServlet {
 		
 		// Crear modelo para la siguiente vista
 		if(carrito == null) {
-			carrito = new ArrayList<>();
+			carrito = new Carrito();
 			session.setAttribute("carrito", carrito);
 		}
 		
-		carrito.add(producto.get());
+		carrito.getLineas().add(new Linea(producto.get(), 1));
 		
 		// Mostrar la siguiente vista
 		response.sendRedirect(request.getContextPath() + "/carrito");

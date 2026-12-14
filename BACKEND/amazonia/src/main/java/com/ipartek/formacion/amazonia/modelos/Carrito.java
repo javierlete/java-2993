@@ -124,4 +124,15 @@ public class Carrito {
 			lineas.put(producto.getId(), new Linea(producto, cantidad));
 		}
 	}
+
+	public void setCantidad(Long idProducto, Integer cantidad) {
+		if (lineas.containsKey(idProducto)) {
+			Linea linea = lineas.get(idProducto);
+			linea.setCantidad(cantidad);
+		}
+	}
+
+	public void eliminar(Long id) {
+		lineas.remove(id);
+	}
 }

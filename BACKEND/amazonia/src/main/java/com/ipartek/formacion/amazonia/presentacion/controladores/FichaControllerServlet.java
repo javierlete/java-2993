@@ -21,9 +21,11 @@ public class FichaControllerServlet extends HttpServlet {
 			throws ServletException, IOException {
 		// Recoger la información de la petición
 		String sId = request.getParameter("id");
+		String sCantidad = request.getParameter("cantidad");
 		
 		// Convertir los datos que lo necesiten
 		Long id = Long.parseLong(sId);
+		Integer cantidad = sCantidad == null ? 1 : Integer.parseInt(sCantidad);
 		
 		// Crear modelos basados en esos datos
 		// Ejecutar la lógica de negocio
@@ -32,6 +34,7 @@ public class FichaControllerServlet extends HttpServlet {
 		
 		// Crear modelo para la siguiente vista
 		request.setAttribute("producto", producto.orElse(null));
+		request.setAttribute("cantidad", cantidad);
 		
 		// Mostrar la siguiente vista
 		request.getRequestDispatcher("/WEB-INF/vistas/ficha.jsp").forward(request, response);

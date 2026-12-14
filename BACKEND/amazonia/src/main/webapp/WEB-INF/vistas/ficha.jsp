@@ -17,9 +17,9 @@
 	<form action="carrito/agregar">
 		<input type="hidden" name="id" value="${producto.id}">
 		
-		<button>-</button>
-		<input value="1">
-		<button>+</button>
+		<a href="ficha?id=${producto.id}&cantidad=${cantidad-1}">-</a>
+		<input name="cantidad" value="${cantidad}">
+		<a href="ficha?id=${producto.id}&cantidad=${cantidad+1}">+</a>
 		
 		<button>Agregar al carrito</button>
 	</form>

@@ -27,9 +27,11 @@ public class AgregarCarritoControllerServlet extends HttpServlet {
 		Carrito carrito = (Carrito) session.getAttribute("carrito");
 
 		String sId = request.getParameter("id");
+		String sCantidad = request.getParameter("cantidad");
 
 		// Convertir los datos que lo necesiten
 		Long id = Long.parseLong(sId);
+		Integer cantidad = Integer.parseInt(sCantidad);
 
 		// Crear modelos basados en esos datos
 		// Ejecutar la lógica de negocio
@@ -37,7 +39,7 @@ public class AgregarCarritoControllerServlet extends HttpServlet {
 		Optional<Producto> producto = dao.obtenerPorId(id);
 
 		// Crear modelo para la siguiente vista
-		carrito.agregarLinea(producto.get(), 1);
+		carrito.agregarLinea(producto.get(), cantidad);
 
 		// Mostrar la siguiente vista
 		response.sendRedirect(request.getContextPath() + "/carrito");

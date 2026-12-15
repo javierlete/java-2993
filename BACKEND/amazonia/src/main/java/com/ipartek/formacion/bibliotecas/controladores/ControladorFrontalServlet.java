@@ -2,12 +2,17 @@ package com.ipartek.formacion.bibliotecas.controladores;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Properties;
 
+import io.github.classgraph.AnnotationEnumValue;
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfo;
+import io.github.classgraph.MethodInfo;
+import io.github.classgraph.ScanResult;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -20,14 +25,50 @@ public class ControladorFrontalServlet extends HttpServlet {
 
 	private static final long serialVersionUID = -8718155911633744699L;
 
-	private Properties props = new Properties();
+	private Map<String, Method> rutados = new HashMap<>();
 
 	public ControladorFrontalServlet() {
-		try {
-			props.load(ControladorFrontalServlet.class.getClassLoader()
-					.getResourceAsStream("ipartek.properties"));
-		} catch (IOException e) {
-			throw new ControladorFrontalException("No se ha podido cargar la configuración", e);
+		System.out.println("CONTROLADOR_FRONTAL_SERVLET");
+
+		try (ScanResult scan = new ClassGraph()
+		// @formatter:off
+		        .enableClasspath()
+		        .enableClassInfo()
+		        .enableMethodInfo()
+		        .enableAnnotationInfo()
+		        .scan()) {
+			// @formatter:on
+
+			for (ClassInfo infoClase : scan
+					.getClassesWithMethodAnnotation(Ruta.class.getName())) {
+
+				System.out.println("Clase: " + infoClase.getName());
+
+				for (MethodInfo infoMetodo : infoClase
+						.getMethodInfoWithAnnotation(Ruta.class.getName())) {
+
+					System.out.println("Método: " + infoMetodo.getName());
+
+					String ruta = infoMetodo.getDirectAnnotationInfo(Ruta.class)
+							.getParameterValues().get("value").getValue().toString();
+					AnnotationEnumValue metodoHttp = (AnnotationEnumValue) infoMetodo.getDirectAnnotationInfo(Ruta.class)
+							.getParameterValues().get("metodo").getValue();
+					
+					System.out.println("Ruta: " + ruta);
+
+					Class<?> clase = Class.forName(infoClase.getName());
+					Method metodo = clase.getMethod(infoMetodo.getName(),
+							ControladorFrontalParametros.class);
+
+					rutados.put(metodoHttp.getValueName() + ruta, metodo);
+				}
+			}
+		} catch (Exception e) {
+			throw new ControladorFrontalException("Error al buscar las rutas", e);
+		}
+
+		for (Entry<String, Method> par : rutados.entrySet()) {
+			System.out.printf("%s\t%s\n", par.getKey(), par.getValue());
 		}
 	}
 
@@ -35,6 +76,7 @@ public class ControladorFrontalServlet extends HttpServlet {
 	protected void service(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		// Recoger la información de la petición
+		String metodoHttp = request.getMethod();
 		HttpSession session = request.getSession();
 		Enumeration<String> claves = session.getAttributeNames();
 
@@ -58,19 +100,19 @@ public class ControladorFrontalServlet extends HttpServlet {
 				modeloVista, sesionSalida);
 
 		// Ejecutar la lógica de negocio
-		String accionTexto = props.getProperty(pathInfo);
+		Method metodo = rutados.get(metodoHttp + pathInfo);
 
-		Accion accion;
+		String ruta;
 		try {
-			Class<?> clase = Class.forName(accionTexto);
+			Class<?> clase = metodo.getDeclaringClass();
 			Constructor<?> constructor = clase.getDeclaredConstructor();
-			accion = (Accion) constructor.newInstance();
-		} catch (Exception e) {
-			throw new ControladorFrontalException("Ha habido un problema al buscar la acción /"
-					+ pathInfo + " dondo como resultado la clase " + accionTexto, e);
-		}
+			Object objeto = constructor.newInstance();
 
-		String rutaJsp = accion.ejecutar(cfp);
+			ruta = (String) metodo.invoke(objeto, cfp);
+		} catch (Exception e) {
+			throw new ControladorFrontalException("Ha habido un problema al buscar la acción "
+					+ pathInfo + " dando como resultado el método " + metodo, e);
+		}
 
 		// Crear modelo para la siguiente vista
 		for (Entry<String, Object> par : modeloVista.entrySet()) {
@@ -82,7 +124,11 @@ public class ControladorFrontalServlet extends HttpServlet {
 		}
 
 		// Mostrar la siguiente vista
-		request.getRequestDispatcher("/WEB-INF/vistas/" + rutaJsp + ".jsp").forward(request,
-				response);
+		if (ruta.startsWith("redirect:")) {
+			response.sendRedirect(request.getContextPath() + "/cf" + ruta.replace("redirect:", ""));
+		} else {
+			request.getRequestDispatcher("/WEB-INF/vistas/" + ruta + ".jsp").forward(request,
+					response);
+		}
 	}
 }

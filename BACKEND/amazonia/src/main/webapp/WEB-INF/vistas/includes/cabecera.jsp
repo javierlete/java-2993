@@ -8,8 +8,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Amazonia</title>
-<base href="${pageContext.request.contextPath}/">
-<link rel="stylesheet" href="css/amazonia.css">
+<base href="${pageContext.request.contextPath}/cf/">
+<link rel="stylesheet" href="../css/amazonia.css">
 </head>
 <body>
 

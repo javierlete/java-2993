@@ -51,4 +51,6 @@
 	</tfoot>
 </table>
 
+<a href="comprar">Comprar</a>
+
 <%@ include file="/WEB-INF/vistas/includes/pie.jsp"%>

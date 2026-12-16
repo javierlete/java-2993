@@ -1,5 +1,6 @@
 package com.ipartek.formacion.bibliotecas.controladores;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 public record ControladorFrontalParametros(Map<String, String[]> parametros,
@@ -19,7 +20,7 @@ public record ControladorFrontalParametros(Map<String, String[]> parametros,
 	public Long getParametroLong(String clave) {
 		String parametro = getParametro(clave);
 		
-		return parametro == null ? null : Long.parseLong(parametro);
+		return parametro == null || parametro.isBlank() ? null : Long.parseLong(parametro);
 	}
 
 	public Integer getParametroInteger(String clave) {
@@ -32,5 +33,11 @@ public record ControladorFrontalParametros(Map<String, String[]> parametros,
 		String parametro = getParametro(clave);
 		
 		return parametro == null ? valorPorDefecto : Integer.parseInt(parametro);
+	}
+
+	public BigDecimal getParametroBigDecimal(String clave) {
+		String parametro = getParametro(clave);
+		
+		return parametro == null ? null : new BigDecimal(parametro);
 	}
 }

@@ -1,6 +1,7 @@
 package com.ipartek.formacion.amazonia.modelos;
 
 import java.util.Objects;
+import java.util.Optional;
 
 import com.ipartek.formacion.bibliotecas.accesodatos.Identificable;
 
@@ -8,12 +9,19 @@ public class Usuario implements Identificable<Long> {
 	private Long id;
 	private String email;
 	private String password;
+	
+	private Optional<Cliente> cliente = Optional.empty();
 
-	public Usuario(Long id, String email, String password) {
+	public Usuario(Long id, String email, String password, Optional<Cliente> cliente) {
 		super();
 		this.id = id;
 		this.email = email;
 		this.password = password;
+		this.cliente = cliente;
+	}
+	
+	public Usuario(Long id, String email, String password) {
+		this(id, email, password, Optional.empty());
 	}
 
 	public Long getId() {
@@ -40,9 +48,17 @@ public class Usuario implements Identificable<Long> {
 		this.password = password;
 	}
 
+	public Optional<Cliente> getCliente() {
+		return cliente;
+	}
+
+	public void setCliente(Optional<Cliente> cliente) {
+		this.cliente = cliente;
+	}
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(email, id, password);
+		return Objects.hash(cliente, email, id, password);
 	}
 
 	@Override
@@ -54,13 +70,15 @@ public class Usuario implements Identificable<Long> {
 		if (getClass() != obj.getClass())
 			return false;
 		Usuario other = (Usuario) obj;
-		return Objects.equals(email, other.email) && Objects.equals(id, other.id)
-				&& Objects.equals(password, other.password);
+		return Objects.equals(cliente, other.cliente) && Objects.equals(email, other.email)
+				&& Objects.equals(id, other.id) && Objects.equals(password, other.password);
 	}
 
 	@Override
 	public String toString() {
-		return String.format("Usuario [id=%s, email=%s, password=%s]", id, email, password);
+		return String.format("Usuario [id=%s, email=%s, password=%s, cliente=%s]", id, email,
+				password, cliente);
 	}
 
+	
 }

@@ -28,6 +28,10 @@ public class Fabrica {
 
 			String nombreClase = props.getProperty(identificador);
 
+			if(nombreClase == null) {
+				throw new FabricaException("No se ha encontrado el identificador " + identificador);
+			}
+			
 			Class<T> clase = (Class<T>) Class.forName(nombreClase);
 			Constructor<T> constructor = clase.getDeclaredConstructor();
 

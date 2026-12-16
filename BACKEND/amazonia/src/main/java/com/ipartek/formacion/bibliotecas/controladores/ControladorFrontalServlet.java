@@ -23,6 +23,8 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/cf/*")
 public class ControladorFrontalServlet extends HttpServlet {
 
+	public static final String COMANDO = "@comando";
+
 	private static final long serialVersionUID = -8718155911633744699L;
 
 	private Map<String, Method> rutados = new HashMap<>();
@@ -90,6 +92,12 @@ public class ControladorFrontalServlet extends HttpServlet {
 
 		String pathInfo = request.getPathInfo() == null ? "/" : request.getPathInfo();
 
+//		if ("/logout".equals(pathInfo)) {
+//			session.invalidate();
+//			response.sendRedirect(request.getContextPath() + "/cf/");
+//			return;
+//		}
+
 		// Convertir los datos que lo necesiten
 		Map<String, Object> sesion = new HashMap<>();
 
@@ -127,6 +135,15 @@ public class ControladorFrontalServlet extends HttpServlet {
 					"Ha habido un problema al buscar la acción método %s en la ruta %s "
 							+ "dando como resultado el método %s",
 					metodoHttp, pathInfo, metodo), e);
+		}
+
+		if (sesionSalida.containsKey(COMANDO)) {
+			switch (sesionSalida.get(COMANDO).toString()) {
+			case "logout" -> session.invalidate();
+			default -> throw new ControladorFrontalException("No se reconoce el comando");
+			}
+
+			sesionSalida.remove(COMANDO);
 		}
 
 		// Crear modelo para la siguiente vista

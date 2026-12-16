@@ -51,16 +51,24 @@ public class ControladorFrontalServlet extends HttpServlet {
 
 					String ruta = infoMetodo.getDirectAnnotationInfo(Ruta.class)
 							.getParameterValues().get("value").getValue().toString();
-					AnnotationEnumValue metodoHttp = (AnnotationEnumValue) infoMetodo.getDirectAnnotationInfo(Ruta.class)
-							.getParameterValues().get("metodo").getValue();
-					
+					AnnotationEnumValue metodoHttp = (AnnotationEnumValue) infoMetodo
+							.getDirectAnnotationInfo(Ruta.class).getParameterValues()
+							.get("metodo").getValue();
+
 					System.out.println("Ruta: " + ruta);
 
 					Class<?> clase = Class.forName(infoClase.getName());
-					Method metodo = clase.getMethod(infoMetodo.getName(),
-							ControladorFrontalParametros.class);
 
-					rutados.put(metodoHttp.getValueName() + ruta, metodo);
+					try {
+						Method metodo = clase.getMethod(infoMetodo.getName(),
+								ControladorFrontalParametros.class);
+
+						rutados.put(metodoHttp.getValueName() + ruta, metodo);
+					} catch (NoSuchMethodException e) {
+						throw new ControladorFrontalException(String.format(
+								"Error al buscar el método %s con los argumentos de ControladorFrontalParametros",
+								infoMetodo.getName()));
+					}
 				}
 			}
 		} catch (Exception e) {
@@ -102,6 +110,11 @@ public class ControladorFrontalServlet extends HttpServlet {
 		// Ejecutar la lógica de negocio
 		Method metodo = rutados.get(metodoHttp + pathInfo);
 
+		if (metodo == null) {
+			throw new ControladorFrontalException(String.format(
+					"No está mapeado el método %s para la ruta %s", metodoHttp, pathInfo));
+		}
+
 		String ruta;
 		try {
 			Class<?> clase = metodo.getDeclaringClass();
@@ -110,8 +123,10 @@ public class ControladorFrontalServlet extends HttpServlet {
 
 			ruta = (String) metodo.invoke(objeto, cfp);
 		} catch (Exception e) {
-			throw new ControladorFrontalException("Ha habido un problema al buscar la acción "
-					+ pathInfo + " dando como resultado el método " + metodo, e);
+			throw new ControladorFrontalException(String.format(
+					"Ha habido un problema al buscar la acción método %s en la ruta %s "
+							+ "dando como resultado el método %s",
+					metodoHttp, pathInfo, metodo), e);
 		}
 
 		// Crear modelo para la siguiente vista
@@ -125,7 +140,8 @@ public class ControladorFrontalServlet extends HttpServlet {
 
 		// Mostrar la siguiente vista
 		if (ruta.startsWith("redirect:")) {
-			response.sendRedirect(request.getContextPath() + "/cf" + ruta.replace("redirect:", ""));
+			response.sendRedirect(
+					request.getContextPath() + "/cf" + ruta.replace("redirect:", ""));
 		} else {
 			request.getRequestDispatcher("/WEB-INF/vistas/" + ruta + ".jsp").forward(request,
 					response);

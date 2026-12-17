@@ -16,12 +16,21 @@ public class ComprarAccion {
 	@Ruta("/comprar")
 	public String comprar(ControladorFrontalParametros cfp) {
 		Usuario usuario = (Usuario) cfp.sesionEntrada().get("usuario");
+
+		if (usuario == null) {
+			return "redirect:/login";
+		}
+
 		Carrito carrito = (Carrito) cfp.sesionEntrada().get("carrito");
 
 		Optional<Cliente> cliente = usuario.getCliente();
 
-		Factura factura = new Factura(null, "2026-0002", LocalDate.now(),
-				new Cliente(1L, null, null, null)); // cliente.get());
+		if (cliente.isEmpty()) {
+			// TODO: llevar a formulario de registro de datos de cliente
+			return "redirect:/";
+		}
+
+		Factura factura = new Factura(null, "2026-0004", LocalDate.now(), cliente.get());
 
 		for (Carrito.Linea linea : carrito.getLineas()) {
 			factura.getLineas()

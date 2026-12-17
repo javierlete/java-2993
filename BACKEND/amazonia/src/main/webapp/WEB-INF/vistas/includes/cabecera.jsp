@@ -20,7 +20,14 @@
 		<li><a href="carrito">Carrito</a></li>
 
 		<c:if test="${sessionScope.usuario != null}">
-			<li>${sessionScope.usuario.email}</li>
+			<c:if test="${sessionScope.usuario.cliente.isEmpty()}">
+				<li>${sessionScope.usuario.email}</li>
+			</c:if>
+
+			<c:if test="${sessionScope.usuario.cliente.isPresent()}">
+				<li>${sessionScope.usuario.cliente.get().nombre}</li>
+			</c:if>
+
 			<li><a href="admin/productos">Administración de productos</a></li>
 		</c:if>
 

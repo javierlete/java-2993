@@ -20,7 +20,7 @@ public class ComprarAccion {
 
 		Optional<Cliente> cliente = usuario.getCliente();
 
-		Factura factura = new Factura(null, "2026-0001", LocalDate.now(),
+		Factura factura = new Factura(null, "2026-0002", LocalDate.now(),
 				new Cliente(1L, null, null, null)); // cliente.get());
 
 		for (Carrito.Linea linea : carrito.getLineas()) {
@@ -31,8 +31,7 @@ public class ComprarAccion {
 		DaoFactura dao = Fabrica.fabricar("dao.factura");
 		Factura facturaInsertada = dao.insertar(factura);
 
-		return "redirect:/";
-//		return "redirect:/factura?id=" + facturaInsertada.getId();
+		return "redirect:/factura?id=" + facturaInsertada.getId();
 	}
 
 	@Ruta("/factura")

@@ -30,14 +30,39 @@ public class ComprarAccion {
 			return "redirect:/";
 		}
 
-		Factura factura = new Factura(null, "2026-0004", LocalDate.now(), cliente.get());
+		DaoFactura dao = Fabrica.fabricar("dao.factura");
+
+		Optional<String> numeroUltimo = dao.ultimoNumeroFacturaDeEsteAnyo();
+
+		LocalDate hoy = LocalDate.now();
+		
+		int anyo;
+		int numeroNuevo;
+		
+		if (numeroUltimo.isPresent()) {
+			String[] partes = numeroUltimo.get().split("-");
+
+			String sAnyo =  partes[0];
+			String sNumero = partes[1];
+			
+			anyo = Integer.parseInt(sAnyo);
+			int numero = Integer.parseInt(sNumero);
+			
+			numeroNuevo = numero + 1;
+		} else {
+			anyo = hoy.getYear();
+			numeroNuevo = 1;
+		}
+		
+		String numeroFactura = String.format("%d-%04d", anyo, numeroNuevo);
+
+		Factura factura = new Factura(null, numeroFactura, hoy, cliente.get());
 
 		for (Carrito.Linea linea : carrito.getLineas()) {
 			factura.getLineas()
 					.add(new Factura.Linea(linea.getProducto(), linea.getCantidad()));
 		}
 
-		DaoFactura dao = Fabrica.fabricar("dao.factura");
 		Factura facturaInsertada = dao.insertar(factura);
 
 		return "redirect:/factura?id=" + facturaInsertada.getId();

@@ -38,6 +38,15 @@ public class DaoFacturaMySql implements DaoFactura {
 			WHERE
 			    f.id = ?;
 			""";
+	
+	private static final String SQL_ULTIMO_NUMERO_FACTURA = """
+			SELECT 
+			    MAX(numero)
+			FROM
+			    facturas
+			WHERE
+				numero LIKE CONCAT(EXTRACT(YEAR FROM CURRENT_DATE), '-____');
+			""";
 
 	public static final MapeadorSelect<Factura> MAPEADOR_OBTENER_POR_ID = rs -> {
 // @formatter:off
@@ -97,6 +106,11 @@ public class DaoFacturaMySql implements DaoFactura {
 		}
 
 		return factura;
+	}
+
+	@Override
+	public Optional<String> ultimoNumeroFacturaDeEsteAnyo() {
+		return JDBC.ejecutarConsultaUno(SQL_ULTIMO_NUMERO_FACTURA, rs -> rs.getString(1));
 	}
 
 }

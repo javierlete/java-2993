@@ -50,9 +50,9 @@
 	<tfoot>
 		<tr>
 			<td colspan="3"></td>
-			<th><fmt:formatNumber type="currency" value="${carrito.importe}" /></th>
-			<th><fmt:formatNumber type="currency" value="${carrito.iva}" /></th>
-			<th><fmt:formatNumber type="currency" value="${carrito.total}" /></th>
+			<th><fmt:formatNumber type="currency" value="${factura.importe}" /></th>
+			<th><fmt:formatNumber type="currency" value="${factura.iva}" /></th>
+			<th><fmt:formatNumber type="currency" value="${factura.total}" /></th>
 		</tr>
 	</tfoot>
 </table>

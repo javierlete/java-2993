@@ -11,42 +11,13 @@ import com.ipartek.formacion.amazonia.modelos.Producto;
 import com.ipartek.formacion.bibliotecas.accesodatos.MapeadorSelect;
 
 public class DaoFacturaMySql implements DaoFactura {
-	private static final String SQL_SELECT_ID_LINEAS = """
-			SELECT
-			    id, nombre, precio, cantidad
-			FROM
-			    facturas_tiene_productos fp
-			        JOIN
-			    productos p ON fp.productos_id = p.id
-			WHERE
-				facturas_id = ?;
-			""";
+	private static final String SQL_SELECT_ID_LINEAS = "SELECT * FROM factura_lineas_vista WHERE f_id = ?";
 
-	private static final String SQL_SELECT_ID = """
-			SELECT
-			    f.id AS f_id,
-			    f.numero AS f_numero,
-			    f.fecha AS f_fecha,
-			    c.id AS c_id,
-			    c.nombre AS c_nombre,
-			    c.apellidos AS c_apellidos,
-			    c.nif AS c_nif
-			FROM
-			    facturas f
-			        JOIN
-			    clientes c ON f.clientes_id = c.id
-			WHERE
-			    f.id = ?;
-			""";
-	
-	private static final String SQL_ULTIMO_NUMERO_FACTURA = """
-			SELECT 
-			    MAX(numero)
-			FROM
-			    facturas
-			WHERE
-				numero LIKE CONCAT(EXTRACT(YEAR FROM CURRENT_DATE), '-____');
-			""";
+	private static final String SQL_SELECT_ID = "SELECT * FROM factura_vista WHERE f_id = ?";
+
+	private static final String SQL_ULTIMO_NUMERO_FACTURA = "SELECT ultima_factura()";
+
+	private static final String SQL_CREAR_FACTURA = "CALL crear_factura(?)";
 
 	public static final MapeadorSelect<Factura> MAPEADOR_OBTENER_POR_ID = rs -> {
 // @formatter:off
@@ -92,13 +63,7 @@ public class DaoFacturaMySql implements DaoFactura {
 	}
 
 	@Override
-	public Factura insertar(Factura factura) {
-		Optional<Long> id = JDBC.ejecutarCambio(
-				"INSERT INTO facturas (numero, fecha, clientes_id) VALUES (?,?,?)",
-				factura.getNumero(), factura.getFecha(), factura.getCliente().getId());
-
-		factura.setId(id.get());
-
+	public Factura insertarLineas(Factura factura) {
 		for (Linea linea : factura.getLineas()) {
 			JDBC.ejecutarCambio(
 					"INSERT INTO facturas_tiene_productos (facturas_id, productos_id, cantidad) VALUES (?,?,?)",
@@ -111,6 +76,12 @@ public class DaoFacturaMySql implements DaoFactura {
 	@Override
 	public Optional<String> ultimoNumeroFacturaDeEsteAnyo() {
 		return JDBC.ejecutarConsultaUno(SQL_ULTIMO_NUMERO_FACTURA, rs -> rs.getString(1));
+	}
+
+	@Override
+	public Factura crearFactura(Long idCliente) {
+		return JDBC.ejecutarConsultaUno(SQL_CREAR_FACTURA, MAPEADOR_OBTENER_POR_ID, idCliente)
+				.orElse(null);
 	}
 
 }

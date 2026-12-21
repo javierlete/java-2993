@@ -1,6 +1,5 @@
 package com.ipartek.formacion.amazonia.presentacion.acciones;
 
-import java.time.LocalDate;
 import java.util.Optional;
 
 import com.ipartek.formacion.amazonia.accesodatos.DaoFactura;
@@ -32,38 +31,14 @@ public class ComprarAccion {
 
 		DaoFactura dao = Fabrica.fabricar("dao.factura");
 
-		Optional<String> numeroUltimo = dao.ultimoNumeroFacturaDeEsteAnyo();
-
-		LocalDate hoy = LocalDate.now();
+		Factura factura = dao.crearFactura(cliente.get().getId());
 		
-		int anyo;
-		int numeroNuevo;
-		
-		if (numeroUltimo.isPresent()) {
-			String[] partes = numeroUltimo.get().split("-");
-
-			String sAnyo =  partes[0];
-			String sNumero = partes[1];
-			
-			anyo = Integer.parseInt(sAnyo);
-			int numero = Integer.parseInt(sNumero);
-			
-			numeroNuevo = numero + 1;
-		} else {
-			anyo = hoy.getYear();
-			numeroNuevo = 1;
-		}
-		
-		String numeroFactura = String.format("%d-%04d", anyo, numeroNuevo);
-
-		Factura factura = new Factura(null, numeroFactura, hoy, cliente.get());
-
 		for (Carrito.Linea linea : carrito.getLineas()) {
 			factura.getLineas()
 					.add(new Factura.Linea(linea.getProducto(), linea.getCantidad()));
 		}
 
-		Factura facturaInsertada = dao.insertar(factura);
+		Factura facturaInsertada = dao.insertarLineas(factura);
 
 		return "redirect:/factura?id=" + facturaInsertada.getId();
 	}

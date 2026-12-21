@@ -7,4 +7,6 @@ import com.ipartek.formacion.bibliotecas.accesodatos.Dao;
 
 public interface DaoFactura extends Dao<Factura> {
 	Optional<String> ultimoNumeroFacturaDeEsteAnyo();
+	Factura crearFactura(Long idCliente);
+	Factura insertarLineas(Factura factura);
 }

@@ -511,6 +511,58 @@ DELIMITER ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
 /*!50003 SET character_set_results = @saved_cs_results */ ;
 /*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `ejemplo_cursores` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`root`@`localhost` PROCEDURE `ejemplo_cursores`()
+BEGIN
+    -- Variables
+    DECLARE v_nombre VARCHAR(50);
+    DECLARE v_precio DECIMAL(38,2);
+    DECLARE fin INT DEFAULT 0;
+
+    -- Declarar el cursor
+    DECLARE cursor_productos CURSOR FOR
+        SELECT nombre, precio
+        FROM productos;
+
+    -- Declarar el manejador para detectar el final
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET fin = 1;
+
+    -- Abrir el cursor
+    OPEN cursor_productos;
+
+    -- Recorrer los registros
+    bucle: LOOP
+
+        FETCH cursor_productos
+        INTO v_nombre, v_precio;
+
+        IF fin = 1 THEN
+            LEAVE bucle;
+        END IF;
+
+        SELECT v_nombre, v_precio;
+
+    END LOOP;
+
+    -- Cerrar el cursor
+    CLOSE cursor_productos;
+
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
 /*!50003 DROP PROCEDURE IF EXISTS `parametros` */;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
 /*!50003 SET @saved_cs_results     = @@character_set_results */ ;
@@ -756,4 +808,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-22 10:39:35
+-- Dump completed on 2026-12-22 10:58:34

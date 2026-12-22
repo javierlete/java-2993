@@ -92,12 +92,16 @@ public class JdbcHelper {
 
 			int numeroRegistrosModificados = pst.executeUpdate();
 
-			if (numeroRegistrosModificados != 1) {
+			if (numeroRegistrosModificados > 1) {
 				throw new AccesoDatosException(String.format("¡Se han cambiado %s registros!",
 						numeroRegistrosModificados));
 			}
 
-			ResultSet rs = pst.getGeneratedKeys();
+			ResultSet rs = pst.getResultSet();
+			
+			if(rs == null) {
+				rs = pst.getGeneratedKeys();
+			}
 
 			if (rs.next()) {
 				Long id = rs.getLong(1);

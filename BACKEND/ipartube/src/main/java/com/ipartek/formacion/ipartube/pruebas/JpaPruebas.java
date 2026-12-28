@@ -17,7 +17,10 @@ public class JpaPruebas {
 		var admin = Rol.builder().nombre("ADMINISTRADOR")
 				.descripcion("Administradores de IparTube").build();
 		
+		var usuarios = Rol.builder().nombre("USUARIOS").build();
+		
 		entityManager.persist(admin);
+		entityManager.persist(usuarios);
 		
 		var roles = entityManager.createQuery("from Rol").getResultList();
 		

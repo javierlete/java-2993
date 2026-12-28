@@ -44,6 +44,14 @@
 			<artifactId>hibernate-community-dialects</artifactId>
 			<version>7.4.18.Final</version>
 		</dependency>
+
+		<!-- Source:
+		https://mvnrepository.com/artifact/org.hibernate.validator/hibernate-validator -->
+		<dependency>
+			<groupId>org.hibernate.validator</groupId>
+			<artifactId>hibernate-validator</artifactId>
+			<version>9.2.0.Final</version>
+		</dependency>
 	</dependencies>
 
 	<build>

@@ -5,6 +5,7 @@
 
 	<persistence-unit name="com.ipartek.formacion.ipartube.entidades">
 		<class>com.ipartek.formacion.ipartube.entidades.Rol</class>
+		<class>com.ipartek.formacion.ipartube.entidades.Usuario</class>
 
 		<properties>
 			<!-- Database connection settings -->

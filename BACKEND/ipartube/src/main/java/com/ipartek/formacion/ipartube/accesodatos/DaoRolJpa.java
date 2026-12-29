@@ -13,7 +13,13 @@ public class DaoRolJpa implements DaoRol {
 
 	@Override
 	public Optional<Rol> obtenerPorId(Long id) {
-		return DaoJpa.ejecutarJpa(em -> Optional.ofNullable(em.find(Rol.class, id)));
+		return DaoJpa.ejecutarJpa(em -> {
+			var rol = Optional.ofNullable(em.find(Rol.class, id));
+			
+			rol.ifPresent(r -> r.getUsuarios().size());
+			
+			return rol;
+		});
 	}
 
 	@Override

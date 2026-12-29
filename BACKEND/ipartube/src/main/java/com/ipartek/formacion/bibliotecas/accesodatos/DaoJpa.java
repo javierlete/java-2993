@@ -31,7 +31,7 @@ public class DaoJpa {
 				t.rollback();
 			}
 
-			throw new AccesoDatosException("No se ha podido hacer la operación JPA");
+			throw new AccesoDatosException("No se ha podido hacer la operación JPA", e);
 		} finally {
 			if (em != null) {
 				em.close();

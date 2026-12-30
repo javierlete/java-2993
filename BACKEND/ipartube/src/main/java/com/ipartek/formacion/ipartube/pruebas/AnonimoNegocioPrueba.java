@@ -19,6 +19,7 @@ public class AnonimoNegocioPrueba {
 		var negocio = (AnonimoNegocio) Fabrica.fabricar("negocio.anonimo");
 
 		daoRol.insertar(Rol.builder().nombre("ADMIN").build());
+		daoRol.insertar(Rol.builder().nombre("USER").build());
 
 		var javier = negocio
 				.registrarUsuario(Usuario.builder().nombre("Javier").email("javier@email.net")

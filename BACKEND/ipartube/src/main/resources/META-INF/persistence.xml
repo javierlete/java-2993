@@ -12,6 +12,8 @@
 
 		<properties>
 			<!-- Database connection settings -->
+			<property name="jakarta.persistence.jdbc.driver"
+				value="org.sqlite.JDBC" />
 			<property name="jakarta.persistence.jdbc.url"
 				value="jdbc:sqlite:ipartube.db" />
 			<property name="jakarta.persistence.jdbc.user" value="" />

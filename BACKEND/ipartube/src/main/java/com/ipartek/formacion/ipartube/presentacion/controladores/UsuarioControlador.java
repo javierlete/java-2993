@@ -3,8 +3,10 @@ package com.ipartek.formacion.ipartube.presentacion.controladores;
 import com.ipartek.formacion.bibliotecas.controladores.ControladorFrontalParametros;
 import com.ipartek.formacion.bibliotecas.controladores.Ruta;
 import com.ipartek.formacion.bibliotecas.controladores.TipoMetodo;
+import com.ipartek.formacion.bibliotecas.fabrica.Fabrica;
 import com.ipartek.formacion.ipartube.entidades.Canal;
 import com.ipartek.formacion.ipartube.entidades.Usuario;
+import com.ipartek.formacion.ipartube.logicanegocio.UsuarioNegocio;
 
 public class UsuarioControlador {
 	@Ruta("/usuario/crear-canal")
@@ -22,7 +24,9 @@ public class UsuarioControlador {
 		var canal = Canal.builder().nombre(nombre).descripcion(descripcion).usuario(usuario)
 				.build();
 
-		System.out.println("Crear canal: " + canal);
+		var negocio = (UsuarioNegocio) Fabrica.fabricar("negocio.usuario");
+		
+		negocio.crearCanal(canal);
 		
 		return "redirect:/index";
 	}

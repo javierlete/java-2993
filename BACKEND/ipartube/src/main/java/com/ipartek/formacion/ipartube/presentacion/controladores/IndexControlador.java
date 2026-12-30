@@ -46,4 +46,44 @@ public class IndexControlador {
 		// 6. Saltar a la siguiente vista
 		return "redirect:/index";
 	}
+	
+	@Ruta("/login")
+	public String login(ControladorFrontalParametros cfp) {
+		return "login";
+	}
+
+	@Ruta(value = "/login", metodo = TipoMetodo.POST)
+	public String loginPost(ControladorFrontalParametros cfp) {
+		// 1. Recoger la información de la petición
+		var email = cfp.getParametro("email");
+		var password = cfp.getParametro("password");
+
+		// 2. Convertir
+		// 3. Crear objetos
+		var usuario = Usuario.builder().email(email).password(password).build();
+		
+		// 4. Ejecutar lógica de negocio
+		var negocio = (AnonimoNegocio) Fabrica.fabricar("negocio.anonimo");
+		
+		var usuarioLogueado = negocio.iniciarSesion(usuario);
+		
+		if (usuarioLogueado == null) {
+			// 5. Preparar modelo para siguiente vista
+			// 6. Saltar a la siguiente vista
+			return "redirect:/login";
+		}
+
+		// 5. Preparar modelo para siguiente vista
+		cfp.sesionSalida().put("usuario", usuarioLogueado);
+
+		// 6. Saltar a la siguiente vista
+		return "redirect:/index";
+	}
+	
+	@Ruta("/logout")
+	public String logout(ControladorFrontalParametros cfp) {
+		cfp.sesionSalida().put("@comando", "logout");
+		
+		return "redirect:/index";
+	}
 }

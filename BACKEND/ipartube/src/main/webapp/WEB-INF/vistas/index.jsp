@@ -9,9 +9,16 @@
 </head>
 <body>
 
+	<c:if test="${sessionScope.usuario != null}">
+		<dl>
+			<dt>Usuario</dt>
+			<dd>${sessionScope.usuario.nombre}</dd>
+		</dl>
+	</c:if>
+
 	<ul>
 		<c:forEach items="${videos}" var="v">
-			<li>${v.titulo} <iframe width="560" height="315" src="${v.url}"
+			<li>${v.titulo}<iframe width="560" height="315" src="${v.url}"
 					title="YouTube video player"
 					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -7,6 +7,8 @@
 	<persistence-unit name="com.ipartek.formacion.bibliotecas.accesodatos">
 		<class>com.ipartek.formacion.ipartube.entidades.Rol</class>
 		<class>com.ipartek.formacion.ipartube.entidades.Usuario</class>
+		<class>com.ipartek.formacion.ipartube.entidades.Canal</class>
+		<class>com.ipartek.formacion.ipartube.entidades.Video</class>
 
 		<properties>
 			<!-- Database connection settings -->

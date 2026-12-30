@@ -5,10 +5,9 @@ import java.util.Optional;
 import com.ipartek.formacion.bibliotecas.accesodatos.DaoJpa;
 import com.ipartek.formacion.ipartube.entidades.Rol;
 
-public class DaoRolJpa implements DaoRol {
-	@Override
-	public Iterable<Rol> obtenerTodos() {
-		return DaoJpa.ejecutarJpa(em -> em.createQuery("from Rol", Rol.class).getResultList());
+public class DaoRolJpa extends DaoJpa<Rol> implements DaoRol {
+	public DaoRolJpa() {
+		super(Rol.class);
 	}
 
 	@Override
@@ -19,30 +18,6 @@ public class DaoRolJpa implements DaoRol {
 			rol.ifPresent(r -> r.getUsuarios().size());
 			
 			return rol;
-		});
-	}
-
-	@Override
-	public Rol insertar(Rol rol) {
-		return DaoJpa.ejecutarJpa(em -> {
-			em.persist(rol);
-			return rol;
-		});
-	}
-
-	@Override
-	public Rol modificar(Rol rol) {
-		return DaoJpa.ejecutarJpa(em -> {
-			em.merge(rol);
-			return rol;
-		});
-	}
-
-	@Override
-	public void borrar(Long id) {
-		DaoJpa.ejecutarJpa(em -> {
-			em.remove(em.find(Rol.class, id));
-			return null;
 		});
 	}
 

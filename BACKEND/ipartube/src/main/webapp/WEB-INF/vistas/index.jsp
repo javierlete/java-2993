@@ -1,0 +1,23 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%@ taglib uri="jakarta.tags.core" prefix="c"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>IparTube</title>
+</head>
+<body>
+
+	<ul>
+		<c:forEach items="${videos}" var="v">
+			<li>${v.titulo} <iframe width="560" height="315" src="${v.url}"
+					title="YouTube video player"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+			</li>
+		</c:forEach>
+	</ul>
+
+</body>
+</html>

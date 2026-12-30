@@ -2,10 +2,13 @@ package com.ipartek.formacion.ipartube.logicanegocio;
 
 import com.ipartek.formacion.bibliotecas.fabrica.Fabrica;
 import com.ipartek.formacion.ipartube.accesodatos.DaoUsuario;
+import com.ipartek.formacion.ipartube.accesodatos.DaoVideo;
 import com.ipartek.formacion.ipartube.entidades.Usuario;
+import com.ipartek.formacion.ipartube.entidades.Video;
 
 public class AnonimoNegocioImpl implements AnonimoNegocio {
 	private static final DaoUsuario DAO_USUARIO = Fabrica.fabricar("dao.usuario");
+	private static final DaoVideo DAO_VIDEO = Fabrica.fabricar("dao.video");
 
 	@Override
 	public Usuario registrarUsuario(Usuario usuario) {
@@ -22,6 +25,11 @@ public class AnonimoNegocioImpl implements AnonimoNegocio {
 		}
 		
 		return usuarioEmail.get();
+	}
+
+	@Override
+	public Iterable<Video> listarVideos() {
+		return DAO_VIDEO.obtenerTodos();
 	}
 
 }

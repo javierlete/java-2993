@@ -8,7 +8,8 @@
 <title>IparTube</title>
 </head>
 <body>
-
+	<h1>IparTube</h1>
+	
 	<c:if test="${sessionScope.usuario != null}">
 		<dl>
 			<dt>Usuario</dt>
@@ -16,6 +17,14 @@
 		</dl>
 	</c:if>
 
+	<h2>Canales</h2>
+	<ul>
+		<c:forEach items="${canales}" var="c">
+			<li>${c.nombre}: (${c.usuario.nombre})<br>${c.descripcion}</li>
+		</c:forEach>
+	</ul>
+
+	<h2>Videos</h2>
 	<ul>
 		<c:forEach items="${videos}" var="v">
 			<li>${v.titulo}<iframe width="560" height="315" src="${v.url}"

@@ -14,8 +14,10 @@ public class IndexControlador {
 	@Ruta("/index")
 	public String raiz(ControladorFrontalParametros cfp) {
 		var videos = ANONIMO_NEGOCIO.listarVideos();
+		var canales = ANONIMO_NEGOCIO.listarCanales();
 
 		cfp.modeloSalida().put("videos", videos);
+		cfp.modeloSalida().put("canales", canales);
 
 		return "index";
 	}

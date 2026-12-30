@@ -8,7 +8,7 @@
 </head>
 <body>
 
-	<form>
+	<form action="crear-canal" method="post">
 		<input name="nombre" placeholder="Nombre">
 		<textarea name="descripcion" placeholder="Descripción"></textarea>
 		
